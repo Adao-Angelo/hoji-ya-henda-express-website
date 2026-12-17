@@ -1,0 +1,154 @@
+/* ================================================================== */
+/*  Estilos das secções que são mais simples em CSS do que em Tailwind */
+/* ================================================================== */
+
+/* container do site (margens laterais iguais à imagem base) */
+.site-container {
+  width: 100%;
+  max-width: var(--container-site, 82rem);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 0.6rem + 2.9vw, 4rem);
+}
+
+/* fundo escuro com linhas verticais finas (hero e card de download) */
+.bg-lines {
+  background-color: var(--ink);
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      var(--hair-on-ink) 0 1px,
+      transparent 1px var(--lines-gap, 9.15%)
+    ),
+    radial-gradient(120% 90% at 50% 110%, var(--ink-4) 0%, transparent 60%),
+    linear-gradient(180deg, var(--ink-2) 0%, var(--ink) 40%, var(--ink-3) 100%);
+}
+
+/* ---------- passos numerados "Como funciona" --------------------- */
+.steps {
+  position: relative;
+  display: grid;
+  gap: 0.25rem;
+}
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  gap: 0.75rem;
+}
+/* linha que liga os números */
+.step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: calc(1.375rem - 0.5px);
+  top: 3.5rem;
+  bottom: -0.75rem;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--gray-450), transparent);
+  opacity: 0.45;
+}
+.step-num {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-top: 1rem;
+  border: 1px solid var(--hair);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--ink);
+  font: 400 0.75rem/1 var(--font-krona), sans-serif;
+  box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.35);
+  transition:
+    background-color 0.35s var(--ease-out),
+    color 0.35s var(--ease-out),
+    border-color 0.35s var(--ease-out);
+}
+/* linha preta que enche à medida que se passa pelo passo (--step-progress: 0 → 1) */
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(1.375rem - 1px);
+  top: 3.5rem;
+  bottom: -0.75rem;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--ink);
+  transform: scaleY(var(--step-progress, 0));
+  transform-origin: top;
+}
+
+/* passo selecionado pelo scroll (classe posta pelo ScrollSteps) ou com o rato */
+.step:hover .step-num,
+.step.is-active .step-num {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--white);
+}
+
+/* enquanto há um passo selecionado, os outros ficam mais discretos */
+.step-body {
+  transition: opacity 0.4s var(--ease-out);
+}
+.steps:has(.is-active) .step:not(.is-active) .step-body {
+  opacity: 0.4;
+}
+
+/* ---------- FAQ (details/summary nativo) -------------------------- */
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.faq-icon {
+  position: relative;
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+}
+.faq-icon::before,
+.faq-icon::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: rotate 0.35s var(--ease-out);
+}
+.faq-icon::after {
+  rotate: 90deg;
+}
+.faq-item[open] .faq-icon::after {
+  rotate: 0deg;
+}
+.faq-item::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 0.4s var(--ease-out),
+    content-visibility 0.4s allow-discrete;
+}
+.faq-item[open]::details-content {
+  block-size: auto;
+  block-size: calc-size(auto, size);
+}
+
+/* ---------- carrossel horizontal sem barra ------------------------ */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-icon::before,
+  .faq-icon::after,
+  .faq-item::details-content {
+    transition: none;
+  }
+}
+

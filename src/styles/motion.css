@@ -1,0 +1,48 @@
+/* ================================================================== */
+/*  Movimento: Lenis (scroll suave) + estado inicial das animações     */
+/* ================================================================== */
+
+/* CSS recomendado pelo Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Esconde o que vai animar antes do JS correr, para não "piscar".
+   A classe .motion-ok só é posta pelo script do <head> quando o
+   utilizador não pediu menos movimento, e é retirada se o JS falhar. */
+.motion-ok [data-title],
+.motion-ok [data-reveal],
+.motion-ok [data-reveal-group] > * {
+  visibility: hidden;
+}
+
+/* ---------- Galeria em carrossel contínuo ------------------------- */
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 45s linear infinite;
+}
+.marquee:hover {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    translate: -50% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+  }
+}

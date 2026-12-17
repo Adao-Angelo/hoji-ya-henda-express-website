@@ -1,26 +1,88 @@
 @import "tailwindcss";
+@import "../components/ui/button.css";
+@import "../styles/sections.css";
+@import "../styles/motion.css";
 
+/* ------------------------------------------------------------------ */
+/*  Tokens de cor                                                      */
+/* ------------------------------------------------------------------ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* paleta base */
+  --white: #ffffff;
+  --paper: #faf8f5;
+  --cream: #f0ede6;
+  --ink: #080807;
+  --ink-2: #111111;
+  --ink-3: #1c1c1c;
+  --ink-4: #2b2b2b;
+  --gray-700: #444444;
+  --gray-600: #666666;
+  --gray-450: #8a8a8a;
+  --gray-on-ink: #c5c5c5;
+  --gray-150: #eeeeee;
+  --hair: rgba(0, 0, 0, 0.07);
+  --hair-on-ink: rgba(255, 255, 255, 0.08);
+
+  /* marca (roxo do app) */
+  --brand: #7c5cff;
+  --brand-soft: #f6f2fb;
+  --brand-blue: #3b82ff;
+  --brand-violet: #8b5cf6;
+  --brand-pink: #ff3d9a;
+
+  /* ícones dos benefícios */
+  --tint-violet: #e4e0ff;
+  --tint-amber: #fdf0d2;
+  --tint-green: #d7f9e6;
+  --tint-sky: #dbf1ff;
+  --icon-violet: #6d63f5;
+  --icon-amber: #f5b400;
+  --icon-green: #16c172;
+  --icon-sky: #1aa3ff;
+
+  /* semânticos */
+  --background: var(--white);
+  --foreground: var(--ink);
+  --muted: var(--gray-600);
+  --border: var(--hair);
+
+  /* raios / easing */
+  --radius-ui: 0.75rem;
+  --radius-pill: 100vw;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.83, 0, 0.17, 1);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-white: var(--white);
+  --color-paper: var(--paper);
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-ink-4: var(--ink-4);
+  --color-on-ink: var(--gray-on-ink);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-tint-violet: var(--tint-violet);
+  --color-tint-amber: var(--tint-amber);
+  --color-tint-green: var(--tint-green);
+  --color-tint-sky: var(--tint-sky);
+  --color-icon-violet: var(--icon-violet);
+  --color-icon-amber: var(--icon-amber);
+  --color-icon-green: var(--icon-green);
+  --color-icon-sky: var(--icon-sky);
+  --font-sans: var(--font-poppins), Arial, Helvetica, sans-serif;
+  --font-display: var(--font-krona), var(--font-poppins), sans-serif;
+  --container-site: 82rem;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
 }

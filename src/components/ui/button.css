@@ -1,0 +1,270 @@
+/* ================================================================== */
+/*  Button — classes usadas pelas variantes do cva (button.tsx)        */
+/*  Todas as cores vêm das variáveis de globals.css                     */
+/* ================================================================== */
+
+@property --cta-angle {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+/* ---------- base comum das variantes "arrow" e "glow" ------------- */
+.btn {
+  --b-bg: var(--white);
+  --b-fg: var(--ink);
+  --b-line: var(--white);
+  --b-ico-bg: var(--ink);
+  --b-ico-fg: var(--white);
+
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.3rem 0.25rem 1.05rem;
+  border: 1px solid var(--b-line);
+  border-radius: var(--radius-ui);
+  background: var(--b-bg);
+  color: var(--b-fg);
+  font:
+    500 0.9375rem/1 var(--font-poppins),
+    Arial,
+    sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.35s var(--ease-out),
+    color 0.45s var(--ease-io),
+    border-color 0.35s var(--ease-out),
+    scale 0.2s var(--ease-out);
+}
+.btn:active {
+  scale: 0.97;
+}
+.btn:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+/* texto que "rola" para cima no hover (duas cópias empilhadas).
+   Também usado nos links do menu com a classe .roll */
+.btn-label {
+  position: relative;
+  display: inline-grid;
+  overflow: hidden;
+  line-height: 1.2;
+}
+.btn-label > span {
+  grid-area: 1 / 1;
+  transition: translate 0.5s var(--ease-out);
+}
+.btn-label > span + span {
+  translate: 0 110%;
+}
+.btn:hover .btn-label > span:first-child,
+.roll:hover .btn-label > span:first-child,
+.roll:focus-visible .btn-label > span:first-child {
+  translate: 0 -110%;
+}
+.btn:hover .btn-label > span + span,
+.roll:hover .btn-label > span + span,
+.roll:focus-visible .btn-label > span + span {
+  translate: 0 0;
+}
+
+/* preenchimento preto: círculo atrás da seta que cresce até cobrir o botão */
+.btn-fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+.btn-fill::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0.3rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  margin-top: -1.05rem;
+  border-radius: 50%;
+  background: var(--b-ico-bg);
+  scale: 0;
+  transition: scale 0.6s var(--ease-io);
+}
+.btn:hover .btn-fill::before,
+.btn:focus-visible .btn-fill::before {
+  scale: 14;
+}
+.btn:hover,
+.btn:focus-visible {
+  color: var(--b-ico-fg);
+  /* escurece também a faixa de 1px da borda, depois de o círculo crescer */
+  background-color: var(--b-ico-bg);
+  transition:
+    background-color 0.2s linear 0.35s,
+    color 0.45s var(--ease-io),
+    border-color 0.35s var(--ease-out),
+    scale 0.2s var(--ease-out);
+}
+
+/* quadrado da seta */
+.btn-ico {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: calc(var(--radius-ui) - 0.3rem);
+  background: var(--b-ico-bg);
+  color: var(--b-ico-fg);
+  overflow: hidden;
+  /* troca rápida e a meio, para a seta nunca ficar cinzenta sobre cinzento */
+  transition:
+    background-color 0.2s linear 0.2s,
+    color 0s linear 0.3s;
+}
+/* no hover a seta inverte para continuar visível sobre o preto */
+.btn:hover .btn-ico,
+.btn:focus-visible .btn-ico {
+  background: var(--b-ico-fg);
+  color: var(--b-ico-bg);
+}
+.btn-ico svg {
+  width: 1rem;
+  height: 1rem;
+  transition: translate 0.5s var(--ease-out);
+}
+.btn:hover .btn-ico svg {
+  animation: btn-arrow 0.6s var(--ease-out);
+}
+@keyframes btn-arrow {
+  0% {
+    translate: 0 0;
+  }
+  45% {
+    translate: 140% 0;
+  }
+  46% {
+    translate: -140% 0;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+
+/* ---------- variante: arrow (botão 2) ----------------------------- */
+.btn--arrow:hover {
+  --b-line: var(--ink);
+}
+
+/* ---------- variante: glow (botão 1, anel de luz a girar) --------- */
+.btn--glow {
+  --cta-light: conic-gradient(
+    from var(--cta-angle),
+    transparent 0 58%,
+    var(--brand-blue) 72%,
+    var(--brand-violet) 83%,
+    var(--brand-pink) 93%,
+    var(--white) 97.5%,
+    transparent 100%
+  );
+  border-color: transparent;
+  min-height: 2.5rem;
+  font-size: 0.875rem;
+  animation: cta-spin 4s linear infinite;
+}
+
+/* anel de luz: só existe na borda (1px), o centro fica transparente */
+.btn--glow .cta-ring {
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--cta-light);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+@keyframes cta-spin {
+  to {
+    --cta-angle: 360deg;
+  }
+}
+
+/* ---------- variante: pill (botão 3, círculo que expande) --------- */
+.btn-pill {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: fit-content;
+  padding: 1rem 1.25rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--ink);
+  color: var(--white);
+  font:
+    600 1rem/1.2 var(--font-poppins),
+    Arial,
+    sans-serif;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.5s var(--ease-io);
+}
+.btn-pill:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+.btn-pill__text {
+  position: relative;
+  z-index: 1;
+}
+
+/* bolinha clara à direita que cresce e enche o botão no hover */
+.btn-pill__circle {
+  position: relative;
+  z-index: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--white);
+  transition: scale 0.6s var(--ease-io);
+}
+.btn-pill:hover {
+  color: var(--ink);
+}
+.btn-pill:hover .btn-pill__circle {
+  scale: 60;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn--glow {
+    animation: none;
+  }
+  .btn-label > span,
+  .btn-fill::before,
+  .btn-pill__circle,
+  .btn-ico svg {
+    transition: none;
+    animation: none;
+  }
+}
