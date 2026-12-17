@@ -7,7 +7,6 @@ import { Header } from "@/components/site/header";
 import { Hero } from "@/components/site/hero";
 import { HowItWorks } from "@/components/site/how-it-works";
 import { Stats } from "@/components/site/stats";
-import { StyleTrail } from "@/components/site/style-trail";
 import { StylesGallery } from "@/components/site/styles-gallery";
 
 export default function Home() {
@@ -22,7 +21,7 @@ export default function Home() {
         <HowItWorks />
         <Faq />
         <StylesGallery />
-        <StyleTrail />
+        {/* <StyleTrail /> */}
         <Download />
       </main>
       <Footer />
