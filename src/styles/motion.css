@@ -26,6 +26,25 @@ html.lenis body {
   visibility: hidden;
 }
 
+/* ---------- Flutuar suave (telemóveis do bloco Download) ---------- */
+/* usa a propriedade translate para não colidir com o transform das animações de entrada */
+.float-soft {
+  animation: float-soft 4.5s ease-in-out infinite alternate;
+}
+@keyframes float-soft {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 -16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .float-soft {
+    animation: none;
+  }
+}
+
 /* ---------- Galeria em carrossel contínuo ------------------------- */
 .marquee {
   display: flex;

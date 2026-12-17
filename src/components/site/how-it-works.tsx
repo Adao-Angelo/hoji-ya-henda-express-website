@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import jovemApp from "../../../public/images/jovem-apresenta-app.png";
+import howWorks from "../../../public/images/how-works.png";
 import { Reveal, ScrollSteps, SplitReveal } from "@/components/motion/reveal";
 
 type Step = { title: string; text: string };
@@ -58,13 +58,13 @@ export function HowItWorks() {
           </ScrollSteps>
         </div>
 
-        {/* recorte sem fundo, alinhado em baixo com o fim do último passo */}
-        <Reveal className="relative flex justify-center">
+        {/* foto com fundo, cantos arredondados, alinhada em baixo com o último passo */}
+        <Reveal className="relative overflow-hidden rounded-3xl">
           <Image
-            src={jovemApp}
-            alt="Jovem sorridente a mostrar a aplicação Hoji Ya Henda Express no telemóvel"
+            src={howWorks}
+            alt="Cliente sorridente num centro comercial, com sacos de compras e a aplicação aberta no telemóvel"
             sizes="(min-width: 1024px) 40rem, 100vw"
-            className="h-auto w-[94%]"
+            className="h-auto w-full"
           />
         </Reveal>
       </div>

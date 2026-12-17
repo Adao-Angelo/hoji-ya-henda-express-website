@@ -47,7 +47,7 @@ export function Faq() {
     <section id="faq" className="py-16 md:py-24">
       <div className="site-container grid items-start gap-14 lg:grid-cols-2">
         {/* lado esquerdo: método de pagamento + produtos */}
-        <Reveal className="relative mx-auto w-full max-w-xl">
+        <Reveal className="relative mx-auto w-full min-w-0 max-w-xl">
           <div className="absolute left-0 top-0 h-[17rem] w-[58%] rounded-2xl bg-brand-soft" />
           <Image
             src={payment}

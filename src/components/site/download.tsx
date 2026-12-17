@@ -6,7 +6,7 @@ import { Reveal, SplitReveal } from "@/components/motion/reveal";
 
 export function Download() {
   return (
-    <section id="download" className="relative z-10 scroll-mt-8 bg-white pb-20 pt-24 md:pb-24 md:pt-32">
+    <section id="download" className="relative z-10 scroll-mt-8 bg-white pb-20 pt-36 md:pb-24 md:pt-48">
       <div className="site-container">
         <div className="bg-lines relative grid items-center gap-8 rounded-[1.75rem] px-6 pb-12 text-white [--lines-gap:8.3%] md:px-12 lg:grid-cols-2 lg:pb-0">
           {/* telemóveis saem por cima do card e são cortados em baixo */}
@@ -15,7 +15,7 @@ export function Download() {
               src={downloadCard}
               alt="Dois ecrãs da aplicação: detalhe de produto e página inicial"
               sizes="(min-width: 1024px) 40rem, 90vw"
-              className="h-auto w-full max-w-[40rem] lg:absolute lg:-left-[4%] lg:top-0 lg:w-[112%] lg:max-w-none"
+              className="float-soft h-auto w-full max-w-[40rem] lg:absolute lg:-left-[4%] lg:top-0 lg:w-[112%] lg:max-w-none"
             />
           </Reveal>
 
