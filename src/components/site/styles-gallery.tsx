@@ -35,17 +35,19 @@ const looks: { n: string; title: string; image: StaticImageData; alt: string }[]
   },
 ];
 
+const series = [...looks, ...looks];
+
 function Look({ look, hidden }: { look: (typeof looks)[number]; hidden?: boolean }) {
   return (
     <li
       aria-hidden={hidden || undefined}
-      className="group relative aspect-[360/700] w-[70vw] flex-none overflow-hidden bg-ink-3 text-white sm:w-[45vw] lg:w-[25vw]"
+      className="group relative aspect-[360/700] w-[70vw] flex-none overflow-hidden bg-ink-3 text-white sm:w-[45vw] lg:w-[20vw]"
     >
       <Image
         src={look.image}
         alt={hidden ? "" : look.alt}
         fill
-        sizes="(min-width: 1024px) 25vw, (min-width: 640px) 45vw, 70vw"
+        sizes="(min-width: 1024px) 20vw, (min-width: 640px) 45vw, 70vw"
         className="object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-105"
       />
       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-5 pt-24">
@@ -62,12 +64,14 @@ export function StylesGallery() {
     <GalleryPin id="estilos" className="relative overflow-hidden bg-white py-16 md:py-20">
       {/* carrossel contínuo: a lista é repetida para o loop não ter corte */}
       <div data-gallery-track className="relative origin-top">
-        <ul className="marquee">
-          {looks.map((l) => (
-            <Look key={l.n} look={l} />
+        {/* 5 fotos por ecrã em ecrãs grandes: cada série tem as 4 fotos duas vezes
+            (8 × 20vw = 160vw) para cobrir sempre a largura do ecrã durante o loop */}
+        <ul className="marquee" style={{ animationDuration: "90s" }}>
+          {series.map((l, i) => (
+            <Look key={`${l.n}-${i}`} look={l} hidden={i >= looks.length} />
           ))}
-          {looks.map((l) => (
-            <Look key={`${l.n}-copia`} look={l} hidden />
+          {series.map((l, i) => (
+            <Look key={`${l.n}-${i}-copia`} look={l} hidden />
           ))}
         </ul>
 
