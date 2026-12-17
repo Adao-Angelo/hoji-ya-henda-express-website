@@ -1,7 +1,12 @@
-import type { ReactNode } from "react";
 import { Reveal, SplitReveal } from "@/components/motion/reveal";
+import type { ReactNode } from "react";
 
-const benefits: { title: string; text: string; tint: string; icon: ReactNode }[] = [
+const benefits: {
+  title: string;
+  text: string;
+  tint: string;
+  icon: ReactNode;
+}[] = [
   {
     title: "Diversidade de produtos",
     text: "Milhares de artigos de várias lojas, organizados por categoria para encontrares tudo depressa.",
@@ -41,34 +46,47 @@ export function Benefits() {
     <section id="beneficios" className="py-16 md:py-24">
       <div className="site-container">
         <header className="mx-auto max-w-2xl text-center">
-          <SplitReveal className="font-display text-3xl md:text-[2.5rem]">Beneficios para si</SplitReveal>
+          <SplitReveal className="font-display text-3xl md:text-[2.5rem]">
+            Beneficios para si
+          </SplitReveal>
           <Reveal as="p" className="mt-6 text-sm leading-7 text-muted">
-            Comprar online deve ser simples. Por isso tratamos de tudo, da pesquisa à entrega, para
-            só teres de escolher o que gostas.
+            Comprar online deve ser simples. Por isso tratamos de tudo, da
+            pesquisa à entrega, para só teres de escolher o que gostas.
           </Reveal>
         </header>
 
         {/* telemóvel: lista de cartões com o ícone à esquerda; a partir de sm: grelha 2 × 2 e depois 4 colunas */}
-        <Reveal as="ul" group className="mt-12 grid gap-4 sm:grid-cols-2 md:mt-14 lg:grid-cols-4 lg:gap-6">
+        <Reveal
+          as="ul"
+          group
+          className="mt-12 grid gap-4 sm:grid-cols-2 md:mt-14 lg:grid-cols-4 lg:gap-6"
+        >
           {benefits.map((b) => (
             <li
               key={b.title}
-              className="group flex items-start gap-4 rounded-2xl border border-[var(--hair)] bg-white p-5 transition-[translate,box-shadow,border-color] duration-500 ease-[var(--ease-out)] hover:-translate-y-1.5 hover:border-transparent hover:shadow-[0_24px_50px_-28px_rgba(17,17,40,0.35)] sm:flex-col sm:gap-0 sm:p-6"
+              className="group flex items-start gap-4 rounded-2xl  bg-white p-5 transition-[translate,box-shadow,border-color] duration-500 ease-out hover:-translate-y-1.5 hover:border-transparent hover:shadow-[0_24px_50px_-28px_rgba(17,17,40,0.35)] sm:flex-col sm:gap-0 sm:p-6"
             >
               <span
-                className={`grid size-12 shrink-0 place-items-center rounded-xl transition-transform duration-500 ease-[var(--ease-out)] group-hover:-rotate-6 group-hover:scale-110 ${b.tint}`}
+                className={`grid size-12 shrink-0 place-items-center rounded-xl transition-transform duration-500 ease-out group-hover:-rotate-6 group-hover:scale-110 ${b.tint}`}
               >
-                <svg viewBox="0 0 24 24" className="size-6" fill="currentColor" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  className="size-6"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
                   {b.icon}
                 </svg>
               </span>
               <div className="min-w-0">
                 <h3 className="font-display text-base sm:mt-8">{b.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted sm:mt-3 sm:max-w-[17rem]">{b.text}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted sm:mt-3 sm:max-w-68">
+                  {b.text}
+                </p>
                 {/* linha que cresce no hover, na cor do ícone */}
                 <span
                   aria-hidden="true"
-                  className={`mt-5 hidden h-0.5 w-8 origin-left scale-x-0 rounded-full bg-current transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-x-100 sm:block ${b.tint.split(" ")[1]}`}
+                  className={`mt-5 hidden h-0.5 w-8 origin-left scale-x-0 rounded-full bg-current transition-transform duration-500 ease-out group-hover:scale-x-100 sm:block ${b.tint.split(" ")[1]}`}
                 />
               </div>
             </li>

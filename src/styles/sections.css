@@ -19,8 +19,13 @@
       var(--hair-on-ink) 0 1px,
       transparent 1px var(--lines-gap, 9.15%)
     ),
-    radial-gradient(120% 90% at 50% 110%, var(--ink-4) 0%, transparent 60%),
+    var(--lines-glow, radial-gradient(120% 90% at 50% 110%, var(--ink-4) 0%, transparent 60%)),
     linear-gradient(180deg, var(--ink-2) 0%, var(--ink) 40%, var(--ink-3) 100%);
+}
+
+/* mesmo padrão, sem o brilho em baixo (rodapé e secção "Descobre o teu estilo") */
+.bg-lines-plain {
+  --lines-glow: linear-gradient(transparent, transparent);
 }
 
 /* ---------- passos numerados "Como funciona" --------------------- */

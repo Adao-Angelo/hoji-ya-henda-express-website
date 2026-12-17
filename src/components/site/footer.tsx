@@ -66,7 +66,7 @@ const socials: { label: string; icon: ReactNode }[] = [
 export function Footer({ base = "" }: { base?: string }) {
   return (
     <footer className="relative z-10 mt-auto bg-white p-2 sm:p-3">
-      <div className="bg-lines relative overflow-hidden rounded-[1.75rem] text-white [--lines-gap:8.3%] md:rounded-[2.25rem]">
+      <div className="bg-lines bg-lines-plain relative overflow-hidden rounded-[1.75rem] text-white [--lines-gap:8.3%] md:rounded-[2.25rem]">
         <div className="site-container pt-14 md:pt-20">
           <div className="grid gap-12 lg:grid-cols-[1fr_2fr]">
             {/* marca */}
