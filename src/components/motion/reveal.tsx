@@ -59,7 +59,9 @@ export function Reveal({
             ease: EASE,
             delay,
             stagger: group ? 0.1 : 0,
-            scrollTrigger: onLoad ? undefined : { trigger: el, start: "top 88%", once: true },
+            scrollTrigger: onLoad
+              ? undefined
+              : { trigger: el, start: "top 88%", once: true },
           },
         );
       });
@@ -77,7 +79,14 @@ export function Reveal({
 }
 
 /** Texto cujas linhas sobem por trás de uma máscara (como o texto do menu). */
-export function SplitReveal({ as = "h2", className, children, onLoad, delay = 0, id }: BaseProps) {
+export function SplitReveal({
+  as = "h2",
+  className,
+  children,
+  onLoad,
+  delay = 0,
+  id,
+}: BaseProps) {
   const ref = useRef<HTMLDivElement>(null);
   const Comp = as as "div";
 
@@ -99,7 +108,9 @@ export function SplitReveal({ as = "h2", className, children, onLoad, delay = 0,
               stagger: 0.09,
               ease: EASE,
               delay,
-              scrollTrigger: onLoad ? undefined : { trigger: el, start: "top 88%", once: true },
+              scrollTrigger: onLoad
+                ? undefined
+                : { trigger: el, start: "top 88%", once: true },
             });
           },
         });
@@ -145,8 +156,18 @@ export function GalleryPin({
             scrub: true,
           },
         });
-        tl.fromTo("[data-gallery-shade]", { opacity: 0 }, { opacity: 0.55, ease: "none" }, 0);
-        tl.fromTo("[data-gallery-track]", { scale: 1 }, { scale: 0.94, ease: "none" }, 0);
+        tl.fromTo(
+          "[data-gallery-shade]",
+          { opacity: 0 },
+          { opacity: 1, ease: "none" },
+          0,
+        );
+        tl.fromTo(
+          "[data-gallery-track]",
+          { scale: 1 },
+          { scale: 0.94, ease: "none" },
+          0,
+        );
       });
       return () => mm.revert();
     },
@@ -161,7 +182,13 @@ export function GalleryPin({
 }
 
 /** Nome gigante do rodapé: sobe de baixo para cima ao chegar ao fim da página. */
-export function FooterName({ className, children }: { className?: string; children: ReactNode }) {
+export function FooterName({
+  className,
+  children,
+}: {
+  className?: string;
+  children: ReactNode;
+}) {
   const ref = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -216,7 +243,8 @@ export function CountUp({
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const format = (n: number) => `${prefix}${Math.round(n).toLocaleString("pt-PT")}${suffix}`;
+  const format = (n: number) =>
+    `${prefix}${Math.round(n).toLocaleString("pt-PT")}${suffix}`;
 
   useGSAP(
     () => {
@@ -255,7 +283,13 @@ export function CountUp({
  * Passos do "Como funciona": ao fazer scroll, o passo que está a meio do ecrã
  * fica selecionado (círculo preto, número branco) e a linha até ao seguinte enche.
  */
-export function ScrollSteps({ className, children }: { className?: string; children: ReactNode }) {
+export function ScrollSteps({
+  className,
+  children,
+}: {
+  className?: string;
+  children: ReactNode;
+}) {
   const ref = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -273,8 +307,14 @@ export function ScrollSteps({ className, children }: { className?: string; child
           toggleClass: { targets: step, className: "is-active" },
           onUpdate: isLast
             ? undefined
-            : (self) => step.style.setProperty("--step-progress", self.progress.toFixed(3)),
-          onLeave: isLast ? undefined : () => step.style.setProperty("--step-progress", "1"),
+            : (self) =>
+                step.style.setProperty(
+                  "--step-progress",
+                  self.progress.toFixed(3),
+                ),
+          onLeave: isLast
+            ? undefined
+            : () => step.style.setProperty("--step-progress", "1"),
           onLeaveBack: () => step.style.setProperty("--step-progress", "0"),
         });
       });

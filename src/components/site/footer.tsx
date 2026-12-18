@@ -65,16 +65,20 @@ const socials: { label: string; icon: ReactNode }[] = [
 /** `base`: prefixo dos links de secção ("" na página inicial, "/" nas outras páginas) */
 export function Footer({ base = "" }: { base?: string }) {
   return (
-    <footer className="relative z-10 mt-auto bg-white p-2 sm:p-3">
-      <div className="bg-lines bg-lines-plain relative overflow-hidden rounded-[1.75rem] text-white [--lines-gap:8.3%] md:rounded-[2.25rem]">
+    <footer className="relative z-10 mt-auto bg-white">
+      <div className="bg-lines bg-lines-plain relative overflow-hidden  text-white [--lines-gap:8.3%] ">
         <div className="site-container pt-14 md:pt-20">
           <div className="grid gap-12 lg:grid-cols-[1fr_2fr]">
             {/* marca */}
             <div>
-              <Image src={logo} alt="Hoji Ya Henda Express" className="h-auto w-44" />
+              <Image
+                src={logo}
+                alt="Hoji Ya Henda Express"
+                className="h-auto w-44"
+              />
               <p className="mt-5 max-w-xs text-sm leading-relaxed text-on-ink">
-                Tudo o que procuras, entregue à tua porta em até 24h. Pagas só quando
-                recebes.
+                Tudo o que procuras, entregue à tua porta em até 24h. Pagas só
+                quando recebes.
               </p>
               <ul className="mt-6 flex gap-4">
                 {socials.map((s) => (
@@ -84,7 +88,12 @@ export function Footer({ base = "" }: { base?: string }) {
                       aria-label={s.label}
                       className="block text-on-ink transition-colors hover:text-white"
                     >
-                      <svg viewBox="0 0 24 24" className="size-[1.125rem]" fill="currentColor" aria-hidden="true">
+                      <svg
+                        viewBox="0 0 24 24"
+                        className="size-[1.125rem]"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
                         {s.icon}
                       </svg>
                     </a>
@@ -94,7 +103,10 @@ export function Footer({ base = "" }: { base?: string }) {
             </div>
 
             {/* colunas de links */}
-            <nav aria-label="Rodapé" className="grid grid-cols-2 gap-10 sm:grid-cols-4">
+            <nav
+              aria-label="Rodapé"
+              className="grid grid-cols-2 gap-10 sm:grid-cols-4"
+            >
               {columns.map((col) => (
                 <div key={col.title}>
                   <h2 className="text-[0.65rem] font-medium uppercase tracking-[0.14em] text-white/45">
@@ -130,7 +142,7 @@ export function Footer({ base = "" }: { base?: string }) {
         {/* nome gigante no fundo, cortado pela borda de baixo */}
         <FooterName className="mt-10 md:mt-16">
           <svg
-          viewBox="0 0 1000 70"
+            viewBox="0 0 1000 70"
             className="block w-full select-none"
             aria-hidden="true"
             focusable="false"
